@@ -1,0 +1,78 @@
+/* ZEBUSAT — menu e rodapé compartilhados (usado também na página de reuniões) */
+:root {
+  --navy-950: #030a1c;
+  --navy-900: #061331;
+  --navy-800: #0b2352;
+  --navy-700: #12306b;
+  --line: rgba(160, 190, 255, .16);
+  --line-strong: rgba(160, 190, 255, .32);
+  --surface: rgba(16, 38, 88, .55);
+  --surface-2: rgba(22, 50, 110, .55);
+  --text: #eef3ff;
+  --muted: #a8b6d6;
+  --orange: #f7981d;
+  --orange-2: #ffb655;
+  --green: #12b26b;
+  --green-d: #007a3d;
+  --red: #ff6b6b;
+  --radius: 18px;
+  --shadow: 0 20px 60px -20px rgba(0, 0, 0, .6);
+  --font-head: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --max: 1160px;
+  color-scheme: dark;
+}
+
+#starfield { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+/* ---------- Navegação ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+  background: rgba(3, 10, 28, .66);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; gap: 20px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font: 700 1.15rem var(--font-head); letter-spacing: .04em; }
+.brand img { width: 38px; height: auto; }
+.brand small { display: block; font: 500 .62rem var(--font-body); letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+.nav-links { display: flex; gap: 4px; margin-left: auto; align-items: center; }
+.nav-links a {
+  color: var(--muted); text-decoration: none; font-weight: 500; font-size: .95rem;
+  padding: 8px 14px; border-radius: 999px; transition: color .2s, background .2s;
+}
+.nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, .06); }
+.nav-links a[aria-current="page"] { color: var(--text); background: rgba(255, 255, 255, .09); }
+.nav-links a.cta { background: var(--orange); color: #1a1205; font-weight: 700; margin-left: 6px; }
+.nav-links a.cta:hover { background: var(--orange-2); }
+.nav-toggle { display: none; margin-left: auto; background: none; border: 1px solid var(--line-strong); color: var(--text); border-radius: 10px; width: 44px; height: 40px; cursor: pointer; }
+.nav-toggle span { display: block; width: 18px; height: 2px; background: currentColor; margin: 4px auto; border-radius: 2px; transition: transform .25s, opacity .25s; }
+@media (max-width: 900px) {
+  .nav-toggle { display: block; }
+  .nav-links {
+    position: absolute; left: 0; right: 0; top: 68px; flex-direction: column; align-items: stretch; gap: 2px;
+    padding: 12px 16px 20px; background: rgba(3, 10, 28, .97); border-bottom: 1px solid var(--line);
+    display: none;
+  }
+  .nav.open .nav-links { display: flex; }
+  .nav-links a { padding: 12px 14px; border-radius: 12px; }
+  .nav-links a.cta { margin: 8px 0 0; text-align: center; }
+  .nav.open .nav-toggle span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+  .nav.open .nav-toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+}
+
+/* ---------- Rodapé ---------- */
+.footer { border-top: 1px solid var(--line); padding: 48px 0 32px; margin-top: 40px; background: rgba(3, 10, 28, .6); }
+.footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+.footer h4 { font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.footer a { color: var(--text); text-decoration: none; }
+.footer a:hover { color: var(--orange-2); }
+.footer .copy { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 20px; font-size: .85rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+@media (max-width: 760px) { .footer .wrap { grid-template-columns: 1fr; } }
+
+.nav .wrap, .footer .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+.footer .muted { color: var(--muted); }
+.footer .small { font-size: .875rem; }
+.nav, .footer { font-family: var(--font-body); line-height: 1.6; }
+.footer h4 { font-family: var(--font-head); font-weight: 600; margin-top: 0; }

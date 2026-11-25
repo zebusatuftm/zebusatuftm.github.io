@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competições · ZEBUSAT</title>
+<meta name="description" content="Competições universitárias de CubeSats no Brasil e na América Latina em 2027: datas, locais, status e contagem regressiva da equipe ZEBUSAT (UFTM).">
+<meta property="og:title" content="Competições de CubeSats 2027 · ZEBUSAT">
+<meta property="og:image" content="/logo.jpg">
+<meta name="theme-color" content="#030a1c">
+<link rel="icon" href="/assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/chrome.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<div data-nav></div>
+
+<main id="conteudo">
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Competições</span>
+      <h1>Rumo às competições <span class="grad">de 2027</span></h1>
+      <p class="lead">Acompanhamos as competições universitárias de CubeSats realizadas no Brasil e na rede latino-americana, com status, local e contagem regressiva para a equipe se inscrever e se preparar a tempo.</p>
+      <div class="hero-stats" style="margin-top:28px">
+        <div><b data-count="confirmada">0</b><span>com data oficial para 2027</span></div>
+        <div><b data-count="prevista">0</b><span>previstas para 2027</span></div>
+        <div><b>25/11/2026</b><span>última verificação</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="card notice reveal" style="margin-bottom:28px">
+        <h3>Situação em 25/11/2026</h3>
+        <p class="muted" style="margin:0">Nenhum dos organizadores publicou ainda as datas oficiais das edições de 2027. As datas marcadas como <span class="tag warn">Prevista</span> são estimativas baseadas nas edições anteriores, e as contagens regressivas usam essas estimativas. Assim que um edital sair, a competição passa a aparecer como <span class="tag ok">Data confirmada</span>. Os marcos de preparação são sugestões internas da equipe.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar competições">
+        <button class="chip-btn" data-filter="all" aria-pressed="true">Todas</button>
+        <button class="chip-btn" data-filter="confirmada" aria-pressed="false">Data confirmada</button>
+        <button class="chip-btn" data-filter="prevista" aria-pressed="false">Previstas para 2027</button>
+        <button class="chip-btn" data-filter="referencia" aria-pressed="false">Edições atuais e anteriores</button>
+      </div>
+      <div class="comp-grid" id="comp-list"></div>
+    </div>
+  </section>
+
+  <section class="block tight">
+    <div class="wrap grid grid-3">
+      <div class="card reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div><h3>Leia o regulamento cedo</h3><p class="muted" style="margin:0">Os regulamentos definem massa, dimensões, documentação e testes. Lê-los antes de projetar evita retrabalho.</p></div>
+      <div class="card reveal"><div class="icon-badge green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Vagas costumam ser limitadas</h3><p class="muted" style="margin:0">Em edições anteriores do CubeDesign, as vagas por categoria foram limitadas e preenchidas por ordem de inscrição. Inscreva-se assim que abrir.</p></div>
+      <div class="card reveal"><div class="icon-badge blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M12 4v16"/></svg></div><h3>Mantenha esta página atualizada</h3><p class="muted" style="margin:0">Os dados ficam em <code>assets/js/competicoes-data.js</code>. Basta trocar o status para "confirmada" e ajustar as datas quando o edital sair.</p></div>
+    </div>
+  </section>
+</main>
+
+<div data-footer></div>
+
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/competicoes-data.js"></script>
+<script src="/assets/js/competicoes.js"></script>
+<script>
+  ZB.init("competicoes");
+  ZB.renderCompeticoes(document.getElementById("comp-list"));
+  ZB.reveal();
+</script>
+</body>
+</html>

@@ -81,9 +81,9 @@
         <div class="card">
           <h3>Compare os tamanhos</h3>
           <div class="units" role="group" aria-label="Escolha o tamanho do CubeSat">
-            <button class="chip-btn" data-u="1">1U</button>
+            <button class="chip-btn" data-u="1" aria-pressed="true">1U</button>
             <button class="chip-btn" data-u="2">2U</button>
-            <button class="chip-btn" data-u="3" aria-pressed="true">3U</button>
+            <button class="chip-btn" data-u="3">3U</button>
             <button class="chip-btn" data-u="6">6U</button>
             <button class="chip-btn" data-u="12">12U</button>
           </div>
@@ -181,9 +181,9 @@
 (function () {
   ZB.init("sobre");
   var U = {
-    1: { dim: "10 × 10 × 11 cm", mass: "≈ 2 kg", note: "1U: o cubo básico, do tamanho de um cubo mágico grande.", cols: 1, rows: 1 },
+    1: { dim: "10 × 10 × 11 cm", mass: "≈ 2 kg", note: "1U: o cubo básico, com 10 cm de lado. É o formato do CubeSat da ZEBUSAT.", cols: 1, rows: 1 },
     2: { dim: "10 × 10 × 23 cm", mass: "≈ 4 kg", note: "2U: duas unidades empilhadas.", cols: 1, rows: 2 },
-    3: { dim: "10 × 10 × 34 cm", mass: "≈ 6 kg", note: "3U: o formato mais popular em missões universitárias, com espaço para todos os subsistemas e uma carga útil.", cols: 1, rows: 3 },
+    3: { dim: "10 × 10 × 34 cm", mass: "≈ 6 kg", note: "3U: três unidades empilhadas, com mais espaço para a carga útil.", cols: 1, rows: 3 },
     6: { dim: "10 × 23 × 34 cm", mass: "≈ 12 kg", note: "6U: dois 3U lado a lado. Comporta câmeras e experimentos maiores.", cols: 2, rows: 3 },
     12: { dim: "23 × 23 × 34 cm", mass: "≈ 24 kg", note: "12U: para missões mais exigentes, ainda muito menor que um satélite convencional.", cols: 4, rows: 3 }
   };
@@ -202,7 +202,7 @@
     document.querySelectorAll("[data-u]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-u") == n ? "true" : "false"); });
   }
   document.querySelectorAll("[data-u]").forEach(function (b) { b.addEventListener("click", function () { show(b.getAttribute("data-u")); }); });
-  show(3);
+  show(1);
 })();
 </script>
 </body>

@@ -1,4 +1,4 @@
-/* ZEBUSAT — CubeSat 3U interativo em CSS 3D (arrastar para girar, painéis, raio-X, subsistemas) */
+/* ZEBUSAT — CubeSat 1U interativo em CSS 3D (arrastar para girar, painéis, raio-X, subsistemas) */
 (function () {
   "use strict";
   var ZB = (window.ZB = window.ZB || {});
@@ -26,11 +26,11 @@
   ZB.SYSTEMS = SYSTEMS;
 
   var BOARDS = [
-    { id: "eps", label: "EPS", y: -105, c: "linear-gradient(135deg,#0d7a45,#0a5a34)" },
-    { id: "obdh", label: "OBDH", y: -55, c: "linear-gradient(135deg,#1b6a3a,#0b3f22)" },
-    { id: "comms", label: "COMMS", y: -5, c: "linear-gradient(135deg,#2459b8,#14336e)" },
-    { id: "acs", label: "ACS", y: 45, c: "linear-gradient(135deg,#7a4fd0,#3f2780)" },
-    { id: "payload", label: "CARGA ÚTIL", y: 100, c: "linear-gradient(135deg,#d8811a,#8a4d08)" }
+    { id: "eps", label: "EPS", y: -62, c: "linear-gradient(135deg,#0d7a45,#0a5a34)" },
+    { id: "obdh", label: "OBDH", y: -31, c: "linear-gradient(135deg,#1b6a3a,#0b3f22)" },
+    { id: "comms", label: "COMMS", y: 0, c: "linear-gradient(135deg,#2459b8,#14336e)" },
+    { id: "acs", label: "ACS", y: 31, c: "linear-gradient(135deg,#7a4fd0,#3f2780)" },
+    { id: "payload", label: "CARGA ÚTIL", y: 62, c: "linear-gradient(135deg,#d8811a,#8a4d08)" }
   ];
 
   function build(sat) {
@@ -64,7 +64,7 @@
     stage.appendChild(sat);
     build(sat);
     // escala das placas para telas menores
-    function scale() { sat.style.setProperty("--k", window.innerWidth < 600 ? .8 : 1); }
+    function scale() { sat.style.setProperty("--k", window.innerWidth < 600 ? .76 : 1); }
     scale(); window.addEventListener("resize", scale);
 
     var rx = -16, ry = 35, vx = 0, vy = .18, dragging = false, lx = 0, ly = 0, idleAt = 0, target = null;

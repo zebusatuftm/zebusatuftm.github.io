@@ -5,8 +5,8 @@
 
   var CSS = [
     "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
-    "/assets/css/chrome.css",
-    "/assets/css/reunioes.css"
+    "/assets/css/chrome.css?v=202612022303",
+    "/assets/css/reunioes.css?v=202612022303"
   ];
 
   var calNote =
